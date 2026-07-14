@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Eres gay? 😂</title>
+    <style>
+        /* ============================================
+           RESET Y ESTILOS BASE
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            overflow: hidden; /* Evita scrollbars */
+        }
+
+        /* ============================================
+           CONTENEDOR PRINCIPAL DE CADA FASE
+           ============================================ */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ============================================
+           FASE 1: FORMULARIO DE ENTRADA
+           ============================================ */
+        .emoji-big {
+            font-size: 64px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        h1, h2 {
+            color: #1f2937;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            line-height: 1.4;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 28px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Campo de texto */
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+        }
+
+        input[type="text"].error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+        }
+
+        /* Mensaje de error */
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        .error-msg.visible {
+            opacity: 1;
+        }
+
+        /* ============================================
+           BOTONES
+           ============================================ */
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Botón SÍ */
+        .btn-yes {
+            padding: 14px 48px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            min-width: 120px;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Botón NO (evasivo) */
+        .btn-no {
+            padding: 14px 48px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            min-width: 120px;
+            position: relative;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ============================================
+           LAYOUT DE BOTONES EN FASE 2
+           ============================================ */
+        .buttons-row {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 60px;
+        }
+
+        /* ============================================
+           FASE 3: RESULTADO
+           ============================================ */
+        .result-emoji {
+            font-size: 72px;
+            margin-bottom: 16px;
+            display: inline-block;
+            animation: bounce 1s infinite;
+        }
+
+        .result-subtitle {
+            color: #6b7280;
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .celebration {
+            margin-top: 24px;
+            font-size: 48px;
+        }
+
+        /* ============================================
+           ANIMACIONES
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* ============================================
+           UTILIDADES
+           ============================================ */
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-out {
+            opacity: 0;
+            transform: scale(0.9) translateY(-20px);
+        }
+
+        /* ============================================
+           RESPONSIVIDAD MÓVIL
+           ============================================ */
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 20px;
+                border-radius: 20px;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .emoji-big {
+                font-size: 48px;
+            }
+
+            .result-emoji {
+                font-size: 56px;
+            }
+
+            .btn-yes, .btn-no {
+                padding: 12px 36px;
+                font-size: 1.1rem;
+                min-width: 100px;
+            }
+
+            .buttons-row {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         FASE 1: FORMULARIO DE ENTRADA
+         ============================================ -->
+    <div id="phase1" class="card">
+        <span class="emoji-big">🤔</span>
+        <h1>¡Hola!</h1>
+        <p class="subtitle">Introduce tu nombre para continuar:</p>
+        
+        <input 
+            type="text" 
+            id="nameInput" 
+            placeholder="Tu nombre aquí..." 
+            autocomplete="off"
+        >
+        
+        <button class="btn btn-primary" onclick="goToPhase2()">
+            Siguiente →
+        </button>
+        
+        <p id="errorMsg" class="error-msg">⚠️ Por favor, introduce tu nombre</p>
+    </div>
+
+    <!-- ============================================
+         FASE 2: LA PREGUNTA DE BROMA
+         ============================================ -->
+    <div id="phase2" class="card hidden" style="position: relative; overflow: visible;">
+        <span class="emoji-big">🏳️‍🌈</span>
+        <h2 id="questionText"></h2>
+        
+        <div class="buttons-row">
+            <button class="btn btn-yes" onclick="showResult()">
+                SÍ ✅
+            </button>
+            
+            <!-- Botón NO evasivo: detecta mouse, touch y pointer -->
+            <button 
+                id="btnNo" 
+                class="btn btn-no"
+                onmouseenter="moveButton(this)"
+                ontouchstart="moveButton(this)"
+                onpointerdown="moveButton(this)"
+            >
+                NO ❌
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         FASE 3: RESULTADO HUMORÍSTICO
+         ============================================ -->
+    <div id="phase3" class="card hidden">
+        <span class="result-emoji">😂</span>
+        <h2 id="resultTitle"></h2>
+        <p id="resultSubtitle" class="result-subtitle"></p>
+        <div class="celebration">🌈✨🎉</div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // Variable global para almacenar el nombre
+        let userName = '';
+
+        /**
+         * FASE 1 → FASE 2
+         * Valida el nombre y realiza la transición
+         */
+        function goToPhase2() {
+            const input = document.getElementById('nameInput');
+            const errorMsg = document.getElementById('errorMsg');
+            
+            // Obtener y limpiar el nombre
+            userName = input.value.trim();
+            
+            // Validación: campo vacío
+            if (!userName) {
+                errorMsg.classList.add('visible');
+                input.classList.add('error');
+                
+                // Quitar el error visual después de 2 segundos
+                setTimeout(() => {
+                    input.classList.remove('error');
+                }, 2000);
+                return;
+            }
+            
+            // Ocultar mensaje de error si existía
+            errorMsg.classList.remove('visible');
+            
+            // Referencias a las fases
+            const phase1 = document.getElementById('phase1');
+            const phase2 = document.getElementById('phase2');
+            
+            // Animación de salida de la Fase 1
+            phase1.classList.add('fade-out');
+            
+            // Después de la transición, mostrar Fase 2
+            setTimeout(() => {
+                phase1.classList.add('hidden');
+                phase1.classList.remove('fade-out');
+                
+                // Personalizar la pregunta con el nombre
+                document.getElementById('questionText').textContent = 
+                    userName + ', ¿eres gay?';
+                
+                // Mostrar Fase 2 con animación de entrada
+                phase2.classList.remove('hidden');
+                phase2.style.opacity = '0';
+                phase2.style.transform = 'scale(0.9) translateY(20px)';
+                
+                requestAnimationFrame(() => {
+                    phase2.style.opacity = '1';
+                    phase2.style.transform = 'scale(1) translateY(0)';
+                });
+            }, 400);
+        }
+
+        /**
+         * BOTÓN NO EVASIVO
+         * Se mueve a una posición aleatoria dentro de la pantalla
+         * cuando el usuario intenta interactuar con él.
+         */
+        function moveButton(btn) {
+            // Padding para no quedar pegado a los bordes
+            const padding = 80;
+            
+            // Calcular límites seguros (ancho/alto del botón + padding)
+            const maxX = window.innerWidth - btn.offsetWidth - padding;
+            const maxY = window.innerHeight - btn.offsetHeight - padding;
+            
+            // Generar posición aleatoria dentro de los límites visibles
+            const randomX = Math.max(padding / 2, Math.random() * maxX);
+            const randomY = Math.max(padding / 2, Math.random() * maxY);
+            
+            // Aplicar posición fija para moverse libremente sin afectar el layout
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.zIndex = '9999';
+        }
+
+        /**
+         * FASE 2 → FASE 3
+         * Muestra el mensaje final humorístico personalizado
+         */
+        function showResult() {
+            const phase2 = document.getElementById('phase2');
+            const phase3 = document.getElementById('phase3');
+            
+            // Animación de salida de la Fase 2
+            phase2.style.opacity = '0';
+            phase2.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                phase2.classList.add('hidden');
+                
+                // Personalizar el mensaje final con el nombre
+                document.getElementById('resultTitle').textContent = 
+                    '¡Sabía que aceptarías la verdad, ' + userName + '! 😂🌈';
+                document.getElementById('resultSubtitle').textContent = 
+                    'No podías escapar para siempre...';
+                
+                // Mostrar Fase 3 con animación
+                phase3.classList.remove('hidden');
+                phase3.classList.add('animate-in');
+            }, 400);
+        }
+
+        // ============================================
+        // EVENT LISTENER: Tecla Enter en el input
+        // ============================================
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                goToPhase2();
+            }
+        });
+    </script>
+
+</body>
+</html>
